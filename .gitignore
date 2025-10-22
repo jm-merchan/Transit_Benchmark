@@ -2,7 +2,6 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
-!*.tfvars.example
 .terraform/
 .terraform.lock.hcl
 terraform.tfplan
@@ -18,9 +17,6 @@ Thumbs.db
 
 # IDE files
 .vscode/
-.idea/
-*.swp
-*.swo
 
 # Log files
 *.log
