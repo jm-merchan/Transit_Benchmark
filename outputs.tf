@@ -62,7 +62,10 @@ output "aws_secrets_manager" {
 
 output "retrieve_benchmark_results" {
   description = "Command to retrieve Vault Benchmark results from SSM Parameter Store"
-  value = {
-    result = "aws ssm get-parameter --name benchmark-result-initSecret-${random_string.random_name.result} --region ${var.region} --output text --query Parameter.Value | jq -r . > benchmark-${var.vault_server.instance_type}.json"
-  }
+  value =  "aws ssm get-parameter --name benchmark-result-initSecret-${random_string.random_name.result} --region ${var.region} --output text --query Parameter.Value | jq -r . > benchmark-${var.vault_server.instance_type}.json"
+}
+
+output "retrieve_token" {
+  description = "Command to retrieve Vault token from AWS Secret Manager"
+  value = "aws secretsmanager get-secret-value --secret-id initSecret-${random_string.random_name.result} --region ${var.region} --output text --query SecretString | jq -r .root_token"
 }

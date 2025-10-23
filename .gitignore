@@ -23,3 +23,8 @@ Thumbs.db
 *.json
 *.xlsx
 *.html
+*.env
+*.txt
+
+*.hclic
+*.html
