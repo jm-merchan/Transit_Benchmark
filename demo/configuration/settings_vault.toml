@@ -1,0 +1,59 @@
+[server]
+ip = "0.0.0.0"
+port = 8000
+# (Optional) port used for http ping.  Defaults to 80.
+# port_http_ping = 80
+region = "eu-west-2"
+service = "kms-xks-proxy"
+
+
+[server.tcp_keepalive]
+tcp_keepalive_secs = 60
+tcp_keepalive_retries = 3
+tcp_keepalive_interval_secs = 1
+
+[tracing]
+# Used to control logging to stdout
+is_stdout_writer_enabled = true
+# Used to control logging to a file (rotated hourly)
+is_file_writer_enabled = false
+
+# Supported trace levels: TRACE, DEBUG, INFO, WARN, ERROR
+# Should be set to INFO for production.
+level = "TRACE"
+
+[security]
+# is_sigv4_auth_enabled must be set to true for production.
+is_sigv4_auth_enabled = true
+is_tls_enabled = false
+is_mtls_enabled = false
+
+
+[[external_key_stores]]
+uri_path_prefix = "/kmip"
+sigv4_access_key_id = "AKIA4GBY3I6JCE5M2HPM"
+sigv4_secret_access_key = "1234567890123456789012345678901234567890123="
+xks_key_id_set = ["key1", "key2", "key3", "abc123", "abc1234"]
+
+[pkcs11]
+session_pool_max_size = 30
+session_pool_timeout_milli = 0
+session_eager_close = false
+user_pin = ""
+PKCS11_HSM_MODULE = "/usr/local/bin/libvault-pkcs11.dylib"
+context_read_timeout_milli = 100
+
+[pkcs11_logger]
+PKCS11_LOGGER_LIBRARY_PATH = ""
+PKCS11_LOGGER_LOG_FILE_PATH = ""
+PKCS11_LOGGER_FLAGS = "0"
+
+[limits]
+max_plaintext_in_base64 = 8192
+# AAD in binary must not exceed 65,535 bytes as limited by the 2-byte AAD length requirement in the XKSProxy API spec
+max_aad_in_base64 = 16384
+
+[hsm_capabilities]
+can_generate_iv = false
+is_zero_iv_required = false
+
