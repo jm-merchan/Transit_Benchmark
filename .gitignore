@@ -28,4 +28,4 @@ Thumbs.db
 
 *.hclic
 *.html
-*aws-kms-xks-proxy*
+demo/aws-kms-xks-proxy/
