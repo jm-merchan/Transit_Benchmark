@@ -3,7 +3,7 @@ ip = "0.0.0.0"
 port = 8000
 # (Optional) port used for http ping.  Defaults to 80.
 # port_http_ping = 80
-region = "eu-west-2"
+region = "eu-west-3"
 service = "kms-xks-proxy"
 
 
@@ -33,7 +33,7 @@ is_mtls_enabled = false
 uri_path_prefix = "/kmip"
 sigv4_access_key_id = "AKIA4GBY3I6JCE5M2HPM"
 sigv4_secret_access_key = "1234567890123456789012345678901234567890123="
-xks_key_id_set = ["key1", "key2", "key3", "abc123", "abc1234"]
+xks_key_id_set = ["tlf-abc", "tlf-def", "tlf-ghi", "tlf-jkl"]
 
 [pkcs11]
 session_pool_max_size = 30
