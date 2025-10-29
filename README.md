@@ -66,6 +66,88 @@ ssh_to_benchmark_server = "ssh -i your-key.pem ec2-user@<benchmark-ip>"
 vault_init_check = "aws secretsmanager get-secret-value --secret-id initSecret-abc123 --region eu-west-2"
 ```
 
+## 🎓 Interactive Demo Notebooks
+
+The `demo/` folder contains hands-on Jupyter notebooks that demonstrate HashiCorp Vault Enterprise cryptographic and key management capabilities:
+
+### 📓 Available Notebooks
+
+| Notebook | Secrets Engine | Description |
+|----------|----------------|-------------|
+| **Demo_Transit_Tokenization.ipynb** | Transit & Transform | Comprehensive guide to encryption, signing, tokenization, and format-preserving encryption (FPE) |
+| **Demo_KMSE_aws.ipynb** | Key Management (KMSE) | Demonstrates key lifecycle management and distribution to AWS KMS |
+| **Demo_HYOK.ipynb** | KMIP | Hold Your Own Key (HYOK) scenarios with AWS KMS External Key Stores and KMIP protocol |
+
+### 🔐 Demo_Transit_Tokenization.ipynb
+
+**Transit Secrets Engine** - Encryption as a Service
+- ✅ Encryption/Decryption operations (AES256-GCM96, ChaCha20-Poly1305)
+- ✅ Digital signatures and verification (RSA, ECDSA, Ed25519)
+- ✅ Batch operations for high-throughput scenarios
+- ✅ Key rotation and versioning
+- ✅ Post-Quantum Cryptography (ML-DSA, SLH-DSA)
+
+**Transform Secrets Engine** - Format-Preserving Encryption & Tokenization
+- ✅ Credit card tokenization
+- ✅ Format-preserving encryption (FPE)
+- ✅ Custom transformation templates
+- ✅ Role-based access control
+
+### 🔑 Demo_KMSE_aws.ipynb
+
+**Key Management Secrets Engine (KMSE)**
+- ✅ Create and manage cryptographic keys in Vault
+- ✅ Distribute keys to AWS KMS as customer-managed keys
+- ✅ Key lifecycle management (rotation, deletion)
+- ✅ Multi-cloud key orchestration
+- ✅ Centralized key governance
+
+**Use Cases:**
+- Centralized key management across multiple AWS accounts
+- Compliance requirements for key ownership and control
+- Key backup and disaster recovery
+- Unified key policies across cloud providers
+
+### 🏰 Demo_HYOK.ipynb
+
+**KMIP Secrets Engine** - Hold Your Own Key (HYOK)
+- ✅ KMIP protocol integration with Vault
+- ✅ AWS KMS External Key Stores (XKS) setup
+- ✅ PKCS#11 key generation and management
+- ✅ Hybrid cloud key architecture
+- ✅ XKS Proxy configuration with ngrok
+
+**Architecture:**
+```
+Application → AWS KMS → XKS Proxy → Vault KMIP → HSM/Transit
+```
+
+**Use Cases:**
+- Maintain cryptographic material outside AWS infrastructure
+- Regulatory compliance requiring on-premises key storage
+- Centralized key management for hybrid cloud
+- Integration with existing HSM infrastructure
+
+### 🚀 Getting Started with Demo Notebooks
+
+1. **Prerequisites:**
+   ```bash
+   pip install jupyter pandas requests python-dotenv
+   ```
+
+2. **Launch Jupyter:**
+   ```bash
+   cd demo/
+   jupyter notebook
+   ```
+
+3. **Select a notebook** based on your use case:
+   - Start with **Demo_Transit_Tokenization.ipynb** for encryption basics
+   - Use **Demo_KMSE_aws.ipynb** for multi-cloud key management
+   - Explore **Demo_HYOK.ipynb** for hybrid/on-premises scenarios
+
+4. **Follow the step-by-step cells** - Each notebook is self-contained with explanations and executable code
+
 ## 📊 Benchmarking Process
 
 ### Automated Benchmark Execution
@@ -209,22 +291,31 @@ aws ssm describe-parameters --region eu-west-2 | grep benchmark-result
 ## 📁 Project Structure
 
 ```
-├── README.md                         # This file
-├── main.tf                           # Main Terraform configuration
-├── variables.tf                      # Variable definitions
-├── outputs.tf                        # Output definitions
-├── iam.tf                            # IAM roles and policies
-├── kms.tf                            # KMS key configuration
-├── cert_acme.tf                      # Let's Encrypt certificates
-├── terraform.tfvars                  # Your configuration values
-├── analysis.ipynb                    # Jupyter notebook for results
+├── README.md                              # This file
+├── main.tf                                # Main Terraform configuration
+├── variables.tf                           # Variable definitions
+├── outputs.tf                             # Output definitions
+├── iam.tf                                 # IAM roles and policies
+├── kms.tf                                 # KMS key configuration
+├── cert_acme.tf                           # Let's Encrypt certificates
+├── terraform.tfvars                       # Your configuration values
+│
+├── demo/                                  # Interactive demonstration notebooks
+│   ├── Demo_Transit_Tokenization.ipynb   # Transit & Transform demos
+│   ├── Demo_KMSE_aws.ipynb               # Key Management (AWS KMS)
+│   ├── Demo_HYOK.ipynb                   # KMIP & Hold Your Own Key
+│   └── aws-kms-xks-proxy/                # XKS proxy configuration
+│
+├── analisys/                              # Benchmark results analysis
+│   └── analysis.ipynb                    # Jupyter notebook for results
+│
 ├── templates/
-│   ├── vault_server.sh.tpl          # Vault server user data
-│   ├── vault_benchmark.sh.tpl       # Benchmark server user data
-│   └── vault-server-role.json.tpl   # IAM assume role policy
-
+│   ├── vault_server.sh.tpl               # Vault server user data
+│   ├── vault_benchmark.sh.tpl            # Benchmark server user data
+│   └── vault-server-role.json.tpl        # IAM assume role policy
+│
 └── scripts/
-    └── vault-secret-functions.sh     # Helper scripts
+    └── vault-secret-functions.sh          # Helper scripts
 ```
 
 ## 🧹 Cleanup
@@ -241,7 +332,18 @@ terraform destroy -var-file=terraform.tfvars
 
 ## 🔗 Related Documentation
 
+### Vault Core & Enterprise
 - [HashiCorp Vault Enterprise Documentation](https://www.vaultproject.io/docs/enterprise)
-- [Vault Transit Secrets Engine](https://www.vaultproject.io/docs/secrets/transit)
 - [AWS KMS Auto-Unseal](https://www.vaultproject.io/docs/configuration/seal/awskms)
 - [Vault Benchmark Tool](https://github.com/hashicorp/vault-benchmark)
+
+### Secrets Engines (Covered in Demo Notebooks)
+- [Transit Secrets Engine](https://www.vaultproject.io/docs/secrets/transit) - Encryption as a Service
+- [Transform Secrets Engine](https://developer.hashicorp.com/vault/docs/secrets/transform) - Tokenization & FPE
+- [Key Management Secrets Engine (KMSE)](https://developer.hashicorp.com/vault/docs/secrets/key-management) - Multi-cloud Key Distribution
+- [KMIP Secrets Engine](https://developer.hashicorp.com/vault/docs/secrets/kmip) - Hold Your Own Key (HYOK)
+
+### AWS Integration
+- [AWS KMS Key Management](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
+- [AWS KMS External Key Stores (XKS)](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html)
+- [KMIP Protocol Specification](https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=kmip)
